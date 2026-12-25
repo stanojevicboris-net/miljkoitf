@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MILJKO ITF · demo aplikacije</title>
+<meta name="description" content="Demo aplikacije MILJKO ITF za individualne fudbalske treninge.">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  // na telefonu odmah otvori aplikaciju preko celog ekrana
+  if (window.matchMedia('(max-width: 760px)').matches) location.replace('app.html');
+</script>
+<style>
+  :root { --ink:#121317; --lime:#C5F03C; --olive:#4D6B00; --muted:#5E636B; --bg:#E9EBEF; --card:#FFFFFF; --line:#DADDE3; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: Manrope, system-ui, sans-serif; overflow: hidden; }
+  .wrap { height: 100vh; display: flex; align-items: center; justify-content: center; gap: 56px; padding: 24px; }
+  .phone-box { flex: none; position: relative; }
+  .phone { position: absolute; left: 0; top: 0; width: 433px; height: 892px; transform-origin: 0 0; }
+  .shell { position: absolute; inset: 0; border-radius: 68px; background: #1B1D21; box-shadow: 0 0 0 2px #3A3D43 inset, 0 30px 80px rgba(11,18,32,.28), 0 8px 20px rgba(11,18,32,.18); }
+  .btn-side { position: absolute; width: 4px; border-radius: 2px; background: #3A3D43; }
+  .screen { position: absolute; left: 20px; top: 20px; width: 393px; height: 852px; border-radius: 50px; overflow: hidden; background: var(--ink); }
+  .status { position: absolute; left: 0; right: 0; top: 0; height: 54px; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 44px; z-index: 2; }
+  .status b { font-size: 17px; font-weight: 600; }
+  .island { position: absolute; left: 50%; top: 11px; transform: translateX(-50%); width: 126px; height: 37px; border-radius: 20px; background: #000; z-index: 3; }
+  .screen iframe { position: absolute; left: 0; top: 54px; width: 393px; height: 764px; border: 0; background: #F4F5F1; display: block; }
+  .home-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: #fff; z-index: 2; }
+  .home-bar::after { content: ""; position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: var(--ink); }
+
+  .panel { width: 380px; flex: none; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .brand img { width: 64px; height: 64px; }
+  .kick { font-family: Archivo, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: .14em; color: var(--olive); margin: 0 0 2px; }
+  h1 { font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+  .lead { font-size: 15.5px; line-height: 1.55; color: #33373D; margin: 0 0 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; margin-bottom: 12px; }
+  .card h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--olive); margin: 0 0 10px; font-weight: 800; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; padding: 4px 0; }
+  .row span { color: var(--muted); font-weight: 600; }
+  .row b { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .note { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 8px 0 0; }
+  .actions { display: flex; gap: 10px; margin-top: 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; text-decoration: none; }
+  .btn-p { background: var(--lime); color: var(--ink); }
+  .btn-s { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn:focus-visible { outline: 3px solid var(--olive); outline-offset: 2px; }
+  .demo-tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #7A4F00; background: #FFF1CC; border-radius: 999px; padding: 4px 10px; margin-bottom: 14px; }
+  @media (max-width: 1000px) { .panel { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="phone-box" id="box">
+    <div class="phone" id="phone">
+      <div class="shell"></div>
+      <div class="btn-side" style="left:-3px;top:180px;height:32px"></div>
+      <div class="btn-side" style="left:-3px;top:240px;height:62px"></div>
+      <div class="btn-side" style="left:-3px;top:316px;height:62px"></div>
+      <div class="btn-side" style="right:-3px;top:270px;height:100px"></div>
+      <div class="screen">
+        <div class="status" aria-hidden="true">
+          <b>9:41</b>
+          <svg width="70" height="13" viewBox="0 0 70 13" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="42.5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".4"/><rect x="44" y="2" width="20" height="9" rx="2"/></svg>
+        </div>
+        <div class="island" aria-hidden="true"></div>
+        <iframe id="app" src="app.html#iphone" title="Aplikacija MILJKO ITF"></iframe>
+        <div class="home-bar" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="panel" aria-label="O demo verziji">
+    <div class="brand">
+      <img src="assets/logo-256.png" alt="Logo MILJKO ITF">
+      <div><p class="kick">MILJKO ITF</p><h1>Aplikacija za individualne treninge</h1></div>
+    </div>
+    <span class="demo-tag">DEMO VERZIJA</span>
+    <p class="lead">Termini, ankete, paketi i obaveštenja na jednom mestu. Za trenera i za igrače, na svakom telefonu.</p>
+
+    <div class="card">
+      <h2>Prijava kao trener</h2>
+      <div class="row"><span>Broj telefona</span><b>060 111 2233</b></div>
+      <div class="row"><span>PIN</span><b>123456</b></div>
+    </div>
+    <div class="card">
+      <h2>Prvi ulazak igrača</h2>
+      <div class="row"><span>Igrač</span><b>Oliver Velimirović</b></div>
+      <div class="row"><span>Broj telefona</span><b>060 000 0001</b></div>
+      <div class="row"><span>Kod od trenera</span><b>148 271</b></div>
+      <p class="note">Izaberi „Prvi put sam ovde“, upiši broj i kod, pa izaberi svoj PIN. Kodove ostalih igrača trener vidi u Igrači → Čekaju prvu prijavu.</p>
+    </div>
+    <p class="note">Podaci se čuvaju samo u ovom pregledaču. Sve što upišeš vidiš i posle osvežavanja stranice.</p>
+    <div class="actions">
+      <a class="btn btn-p" href="app.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+        Ceo ekran
+      </a>
+      <button class="btn btn-s" id="reset" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        Počni ispočetka
+      </button>
+    </div>
+    <p class="note">„Ceo ekran“ ima traku za brzo prebacivanje Trener / Igrač.</p>
+  </section>
+</main>
+<script>
+  const box = document.getElementById('box'), phone = document.getElementById('phone');
+  function fit() {
+    const s = Math.min(1, (innerHeight - 48) / 892, (innerWidth - 48) / 433);
+    phone.style.transform = 'scale(' + s + ')';
+    box.style.width = Math.round(433 * s) + 'px';
+    box.style.height = Math.round(892 * s) + 'px';
+  }
+  addEventListener('resize', fit); fit();
+  document.getElementById('reset').addEventListener('click', () => {
+    if (!confirm('Obrisati sve što je upisano u demo i krenuti od početka?')) return;
+    try { Object.keys(localStorage).filter(k => k.startsWith('miljko-itf')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+    document.getElementById('app').contentWindow.location.reload();
+  });
+</script>
+</body>
+</html>
